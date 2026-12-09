@@ -11,8 +11,8 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/**'
-      - '.godot/export.cfg'
-      - '.godot/export_presets.cfg'
+      - 'export.cfg'
+      - 'export_presets.cfg'
       - 'project.godot'
       - 'scenes/**'
       - 'scripts/**'
@@ -68,38 +68,6 @@ jobs:
           rm -f templates.tpz
           echo "---Templates HTML5 presentes---"
           ls -la ~/.local/share/godot/export_templates/$V/html5 2>&1 | head -20
-
-      - name: Write export configuration
-        run: |
-          mkdir -p .godot
-          cat > .godot/export.cfg <<'EOF'
-          [global]
-
-          always=True
-
-          [platforms/html5]
-
-          enabled=True
-          custom_template=""
-          EOF
-          cat > .godot/export_presets.cfg <<'EOF'
-          [preset.0]
-
-          name="Web"
-          platform="HTML5"
-          runnable=true
-          export_pck_and_use_file_server=false
-          include_gradle_extras=false
-          strip_navigational_panes=false
-
-          [preset.0.options]
-
-          binary_format/architecture="x86_64"
-          deployment/method=0
-          progressive_web_app.enabled=false
-          html/title="MiraiRhythm"
-          launch/compatible_with_mobile_devices=true
-          EOF
 
       - name: Import assets
         run: |
