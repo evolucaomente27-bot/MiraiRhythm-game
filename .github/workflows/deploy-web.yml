@@ -48,12 +48,15 @@ jobs:
           curl -L -o godot.zip "$BASE/Godot_v${V}_linux.x86_64.zip"
           unzip -q godot.zip
           rm -f godot.zip
-          GODOT_DIR="$(find . -maxdepth 2 -type d -name 'Godot_v*' | head -1)"
-          echo "Diretório extraído: $GODOT_DIR"
-          ls -la "$GODOT_DIR"
-          cp "$GODOT_DIR/godot" ./godot
+          echo "---Itens extraídos---"
+          ls -la
+          BIN="$(find . -maxdepth 1 -type f -name 'Godot_v*_*' | head -1)"
+          if [ -z "$BIN" ]; then BIN="$(find . -maxdepth 2 -type f -name 'godot' | head -1)"; fi
+          echo "Binário encontrado: $BIN"
+          cp "$BIN" ./godot
           chmod +x ./godot
-          rm -rf "$GODOT_DIR"
+          rm -f "$BIN"
+          ./godot --version || true
 
       - name: Download Export Templates
         run: |
