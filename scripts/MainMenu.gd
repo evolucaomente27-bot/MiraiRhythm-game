@@ -4,8 +4,10 @@ extends Control
 @onready var song_info_label: Label = $MainPanel/Margin/VBox/SongInfoLabel
 @onready var status_label: Label = $MainPanel/Margin/VBox/StatusLabel
 @onready var play_button: Button = $MainPanel/Margin/VBox/ActionRow/PlayButton
+@onready var import_button: Button = $MainPanel/Margin/VBox/ActionRow/ImportButton
 @onready var auto_sync_button: Button = $MainPanel/Margin/VBox/ActionRow/AutoSyncButton
 @onready var delete_button: Button = $MainPanel/Margin/VBox/ActionRow/DeleteButton
+@onready var help_button: Button = $MainPanel/Margin/VBox/ActionRow/HelpButton
 @onready var json_dialog: FileDialog = $JsonFileDialog
 @onready var audio_dialog: FileDialog = $AudioFileDialog
 @onready var sync_audio_dialog: FileDialog = $SyncAudioFileDialog
@@ -23,6 +25,15 @@ func _ready() -> void:
 	SongManager.songs_updated.connect(_populate_song_list)
 	_populate_song_list()
 	status_label.text = "Selecione uma música ou importe um arquivo .json."
+	_configure_for_platform()
+
+
+func _configure_for_platform() -> void:
+	if OS.has_feature("web"):
+		import_button.visible = false
+		auto_sync_button.visible = false
+		help_button.visible = false
+		play_button.grab_focus()
 
 
 func _populate_song_list() -> void:

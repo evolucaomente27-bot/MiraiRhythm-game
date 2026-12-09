@@ -1,0 +1,433 @@
+{
+  "title": "DJ FKU, LXHXNTER, KPHK, NOIR - BINGO!",
+  "artist": "DJ FKU",
+  "bpm": 114.8,
+  "offset": 0.0,
+  "audio_path": "res://songs/dj_fku_lxhxnter_kphk_noir_bingo_1796683416.mp3",
+  "notes": [
+    {
+      "time": 1.033,
+      "type": "normal"
+    },
+    {
+      "time": 1.823,
+      "type": "normal"
+    },
+    {
+      "time": 2.624,
+      "type": "normal"
+    },
+    {
+      "time": 3.564,
+      "type": "normal"
+    },
+    {
+      "time": 4.168,
+      "type": "normal"
+    },
+    {
+      "time": 4.853,
+      "type": "normal"
+    },
+    {
+      "time": 5.457,
+      "type": "normal"
+    },
+    {
+      "time": 6.258,
+      "type": "normal"
+    },
+    {
+      "time": 6.943,
+      "type": "normal"
+    },
+    {
+      "time": 7.57,
+      "type": "normal"
+    },
+    {
+      "time": 8.336,
+      "type": "normal"
+    },
+    {
+      "time": 9.381,
+      "type": "normal"
+    },
+    {
+      "time": 10.426,
+      "type": "normal"
+    },
+    {
+      "time": 11.471,
+      "type": "normal"
+    },
+    {
+      "time": 12.26,
+      "type": "normal"
+    },
+    {
+      "time": 12.945,
+      "type": "normal"
+    },
+    {
+      "time": 13.56,
+      "type": "normal"
+    },
+    {
+      "time": 14.605,
+      "type": "normal"
+    },
+    {
+      "time": 15.383,
+      "type": "normal"
+    },
+    {
+      "time": 16.173,
+      "type": "normal"
+    },
+    {
+      "time": 16.73,
+      "type": "normal"
+    },
+    {
+      "time": 17.473,
+      "type": "normal"
+    },
+    {
+      "time": 18.1,
+      "type": "normal"
+    },
+    {
+      "time": 18.773,
+      "type": "normal"
+    },
+    {
+      "time": 19.342,
+      "type": "normal"
+    },
+    {
+      "time": 19.981,
+      "type": "normal"
+    },
+    {
+      "time": 20.596,
+      "type": "normal"
+    },
+    {
+      "time": 21.165,
+      "type": "normal"
+    },
+    {
+      "time": 21.734,
+      "type": "normal"
+    },
+    {
+      "time": 22.43,
+      "type": "normal"
+    },
+    {
+      "time": 23.22,
+      "type": "normal"
+    },
+    {
+      "time": 23.87,
+      "type": "normal"
+    },
+    {
+      "time": 24.427,
+      "type": "normal"
+    },
+    {
+      "time": 25.043,
+      "type": "normal"
+    },
+    {
+      "time": 25.704,
+      "type": "normal"
+    },
+    {
+      "time": 26.343,
+      "type": "normal"
+    },
+    {
+      "time": 27.121,
+      "type": "normal"
+    },
+    {
+      "time": 27.783,
+      "type": "normal"
+    },
+    {
+      "time": 28.479,
+      "type": "normal"
+    },
+    {
+      "time": 29.211,
+      "type": "normal"
+    },
+    {
+      "time": 29.872,
+      "type": "normal"
+    },
+    {
+      "time": 30.523,
+      "type": "normal"
+    },
+    {
+      "time": 31.3,
+      "type": "normal"
+    },
+    {
+      "time": 31.962,
+      "type": "normal"
+    },
+    {
+      "time": 32.601,
+      "type": "normal"
+    },
+    {
+      "time": 33.17,
+      "type": "normal"
+    },
+    {
+      "time": 33.808,
+      "type": "normal"
+    },
+    {
+      "time": 34.435,
+      "type": "normal"
+    },
+    {
+      "time": 35.213,
+      "type": "normal"
+    },
+    {
+      "time": 35.898,
+      "type": "normal"
+    },
+    {
+      "time": 36.513,
+      "type": "normal"
+    },
+    {
+      "time": 37.303,
+      "type": "normal"
+    },
+    {
+      "time": 37.988,
+      "type": "normal"
+    },
+    {
+      "time": 38.603,
+      "type": "normal"
+    },
+    {
+      "time": 39.381,
+      "type": "normal"
+    },
+    {
+      "time": 40.078,
+      "type": "normal"
+    },
+    {
+      "time": 40.693,
+      "type": "normal"
+    },
+    {
+      "time": 41.471,
+      "type": "normal"
+    },
+    {
+      "time": 42.249,
+      "type": "normal"
+    },
+    {
+      "time": 43.038,
+      "type": "normal"
+    },
+    {
+      "time": 43.816,
+      "type": "normal"
+    },
+    {
+      "time": 44.606,
+      "type": "normal"
+    },
+    {
+      "time": 45.291,
+      "type": "normal"
+    },
+    {
+      "time": 45.906,
+      "type": "normal"
+    },
+    {
+      "time": 46.684,
+      "type": "normal"
+    },
+    {
+      "time": 47.473,
+      "type": "normal"
+    },
+    {
+      "time": 48.251,
+      "type": "normal"
+    },
+    {
+      "time": 49.041,
+      "type": "normal"
+    },
+    {
+      "time": 49.633,
+      "type": "normal"
+    },
+    {
+      "time": 50.341,
+      "type": "normal"
+    },
+    {
+      "time": 50.898,
+      "type": "normal"
+    },
+    {
+      "time": 51.641,
+      "type": "normal"
+    },
+    {
+      "time": 52.431,
+      "type": "normal"
+    },
+    {
+      "time": 52.988,
+      "type": "normal"
+    },
+    {
+      "time": 53.638,
+      "type": "normal"
+    },
+    {
+      "time": 54.253,
+      "type": "normal"
+    },
+    {
+      "time": 55.043,
+      "type": "normal"
+    },
+    {
+      "time": 55.821,
+      "type": "normal"
+    },
+    {
+      "time": 56.61,
+      "type": "normal"
+    },
+    {
+      "time": 57.388,
+      "type": "normal"
+    },
+    {
+      "time": 57.969,
+      "type": "normal"
+    },
+    {
+      "time": 58.688,
+      "type": "normal"
+    },
+    {
+      "time": 59.478,
+      "type": "normal"
+    },
+    {
+      "time": 60.256,
+      "type": "normal"
+    },
+    {
+      "time": 60.941,
+      "type": "normal"
+    },
+    {
+      "time": 61.556,
+      "type": "normal"
+    },
+    {
+      "time": 62.183,
+      "type": "normal"
+    },
+    {
+      "time": 62.868,
+      "type": "normal"
+    },
+    {
+      "time": 63.425,
+      "type": "normal"
+    },
+    {
+      "time": 64.075,
+      "type": "normal"
+    },
+    {
+      "time": 64.691,
+      "type": "normal"
+    },
+    {
+      "time": 65.353,
+      "type": "normal"
+    },
+    {
+      "time": 65.991,
+      "type": "normal"
+    },
+    {
+      "time": 66.606,
+      "type": "normal"
+    },
+    {
+      "time": 67.199,
+      "type": "normal"
+    },
+    {
+      "time": 67.825,
+      "type": "normal"
+    },
+    {
+      "time": 68.603,
+      "type": "normal"
+    },
+    {
+      "time": 69.288,
+      "type": "normal"
+    },
+    {
+      "time": 69.904,
+      "type": "normal"
+    },
+    {
+      "time": 70.693,
+      "type": "normal"
+    },
+    {
+      "time": 71.25,
+      "type": "normal"
+    },
+    {
+      "time": 71.993,
+      "type": "normal"
+    },
+    {
+      "time": 72.62,
+      "type": "normal"
+    },
+    {
+      "time": 73.305,
+      "type": "normal"
+    },
+    {
+      "time": 74.083,
+      "type": "normal"
+    },
+    {
+      "time": 74.861,
+      "type": "normal"
+    }
+  ]
+}

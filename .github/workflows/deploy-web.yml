@@ -1,0 +1,113 @@
+name: Deploy Web
+
+on:
+  workflow_dispatch:
+    inputs:
+      godot_version:
+        description: "Versão do Godot (ex.: 4.7-stable)"
+        required: false
+        default: "4.7-stable"
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/**'
+      - '.godot/export.cfg'
+      - '.godot/export_presets.cfg'
+      - 'project.godot'
+      - 'scenes/**'
+      - 'scripts/**'
+      - 'assets/**'
+      - 'songs/**'
+      - 'tools/**'
+
+permissions:
+  contents: write
+
+env:
+  GODOT_VERSION: "4.7-stable"
+  PROJECT_NAME: "MiraiRhythm"
+
+jobs:
+  export-and-deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Resolve Godot version
+        id: version
+        run: |
+          V="${{ inputs.godot_version || env.GODOT_VERSION }}"
+          echo "version=$V" >> "$GITHUB_OUTPUT"
+          echo "Using Godot $V"
+
+      - name: Download Godot
+        run: |
+          V="${{ steps.version.outputs.version }}"
+          BASE="https://downloads.tuxfamily.org/godotengine/$V"
+          curl -L -o godot.zip "$BASE/Godot_v${V}_Linux.x86_64.zip"
+          unzip -q godot.zip
+          mv Godot_v*_*_Linux.x86_64/godot ./godot
+          chmod +x ./godot
+          rm -f godot.zip
+
+      - name: Download Export Templates
+        run: |
+          V="${{ steps.version.outputs.version }}"
+          BASE="https://downloads.tuxfamily.org/godotengine/$V"
+          curl -L -o templates.tpz "$BASE/Godot_v${V}_Export_Templates.tpz"
+          mkdir -p ~/.local/share/godot/export_templates/$V
+          unzip -q -o templates.tpz -d ~/.local/share/godot/export_templates/$V
+          rm -f templates.tpz
+
+      - name: Write export configuration
+        run: |
+          mkdir -p .godot
+          cat > .godot/export.cfg <<'EOF'
+          [global]
+
+          always=True
+
+          [platforms/html5]
+
+          enabled=True
+          custom_template=""
+          EOF
+          cat > .godot/export_presets.cfg <<'EOF'
+          [preset.0]
+
+          name="Web"
+          platform="HTML5"
+          runnable=true
+          export_pck_and_use_file_server=false
+          include_gradle_extras=false
+          strip_navigational_panes=false
+
+          [preset.0.options]
+
+          binary_format/architecture="x86_64"
+          deployment/method=0
+          progressive_web_app.enabled=false
+          html/title="MiraiRhythm"
+          launch/compatible_with_mobile_devices=true
+          EOF
+
+      - name: Export HTML5 build
+        run: |
+          mkdir -p web_export
+          ./godot --headless --path "${{ github.workspace }}" \
+            --export-debug "Web" "${{ github.workspace }}/web_export/index.html"
+          ls -la web_export
+
+      - name: Prepare site
+        run: touch web_export/.nojekyll
+
+      - name: Publish to GitHub Pages
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./web_export
+          publish_branch: gh-pages
+          user_name: "github-actions[bot]"
+          user_email: "github-actions[bot]@users.noreply.github.com"
+          commit_message: "Deploy web build"

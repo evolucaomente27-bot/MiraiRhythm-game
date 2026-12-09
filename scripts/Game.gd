@@ -64,11 +64,16 @@ var mirai_hit_timer: float = 0.0
 var mirai_base_scale := Vector2(0.45, 0.45)
 var hit_sfx_stream: AudioStreamWAV
 
+var _last_trigger_time_ms: int = 0
+var _last_trigger_pos: Vector2 = Vector2.ZERO
+var _last_trigger_is_touch: bool = false
+
 
 func _ready() -> void:
 	results_panel.visible = false
 	hit_sfx_stream = _build_hit_sfx()
 	sfx_player.stream = hit_sfx_stream
+	_apply_mobile_screen_settings()
 
 	song_data = SongManager.selected_song
 	if song_data.is_empty():
@@ -160,12 +165,41 @@ func _unhandled_input(event: InputEvent) -> void:
 	if song_finished:
 		return
 
-	var is_hit := event.is_action_pressed("hit")
-	if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
-		is_hit = true
+	var did_trigger := false
+	var trigger_pos := Vector2.ZERO
+	var is_touch_event := false
 
-	if is_hit:
-		_perform_hit()
+	if event is InputEventScreenTouch and event.pressed:
+		did_trigger = true
+		is_touch_event = true
+		trigger_pos = event.position
+	elif event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+		did_trigger = true
+		trigger_pos = event.position
+	elif event.is_action_pressed("hit"):
+		did_trigger = true
+		trigger_pos = get_viewport().get_mouse_position()
+
+	if did_trigger:
+		_process_trigger(trigger_pos, is_touch_event)
+
+
+func _process_trigger(pos: Vector2, is_touch: bool) -> void:
+	var now_ms := Time.get_ticks_msec()
+	var duplicated := (now_ms - _last_trigger_time_ms) < 50 \
+		and pos.distance_squared_to(_last_trigger_pos) < 16.0 \
+		and _last_trigger_is_touch != is_touch
+	_last_trigger_time_ms = now_ms
+	_last_trigger_pos = pos
+	_last_trigger_is_touch = is_touch
+	if duplicated:
+		return
+	_perform_hit()
+
+
+func _apply_mobile_screen_settings() -> void:
+	if OS.has_feature("mobile") or OS.has_feature("android") or OS.has_feature("iphone"):
+		DisplayServer.screen_set_orientation(DisplayServer.SCREEN_SENSOR_LANDSCAPE_POSITION)
 
 
 func _perform_hit() -> void:
