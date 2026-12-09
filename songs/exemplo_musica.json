@@ -1,0 +1,39 @@
+{
+"title": "Resenhax no Clubex",
+"artist": "Bode do Termo",
+"bpm": 130,
+"offset": 0.2,
+"audio_path": "resenhax_no_clubex.mp3",
+"notes": [
+{ "time": 3.5, "type": "normal" },
+{ "time": 6.0, "type": "normal" },
+{ "time": 8.0, "type": "normal" },
+{ "time": 10.5, "type": "fast" },
+{ "time": 12.0, "type": "normal" },
+{ "time": 14.0, "type": "normal" },
+{ "time": 16.5, "type": "normal" },
+{ "time": 20.0, "type": "normal" },
+{ "time": 22.5, "type": "normal" },
+{ "time": 25.0, "type": "fast" },
+{ "time": 27.5, "type": "normal" },
+{ "time": 30.0, "type": "normal" },
+{ "time": 32.5, "type": "normal" },
+{ "time": 35.0, "type": "normal" },
+{ "time": 38.0, "type": "fast" },
+{ "time": 45.0, "type": "fast" },
+{ "time": 50.0, "type": "normal" },
+{ "time": 58.0, "type": "normal" },
+{ "time": 65.0, "type": "normal" },
+{ "time": 72.0, "type": "normal" },
+{ "time": 85.0, "type": "normal" },
+{ "time": 105.0, "type": "normal" },
+{ "time": 110.0, "type": "fast" },
+{ "time": 115.0, "type": "normal" },
+{ "time": 120.0, "type": "normal" },
+{ "time": 130.0, "type": "normal" }
+]
+}
+
+
+
+

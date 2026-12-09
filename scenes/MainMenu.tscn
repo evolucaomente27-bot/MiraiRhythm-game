@@ -1,0 +1,247 @@
+[gd_scene load_steps=5 format=3 uid="uid://mirai_main_menu"]
+
+[ext_resource type="Script" path="res://scripts/MainMenu.gd" id="1_menu"]
+[ext_resource type="Texture2D" path="res://assets/fundo.jpg" id="2_bg"]
+[ext_resource type="Texture2D" path="res://assets/mirai_frames/idle_0.png" id="3_mirai"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_menu_panel"]
+bg_color = Color(0.07, 0.08, 0.15, 0.88)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.45, 0.85, 1, 0.8)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[node name="MainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_menu")
+
+[node name="BgTexture" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+modulate = Color(0.75, 0.78, 0.88, 1)
+texture = ExtResource("2_bg")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="MiraiPreview" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -520.0
+offset_top = -150.0
+offset_right = 20.0
+offset_bottom = 210.0
+grow_horizontal = 0
+grow_vertical = 2
+texture = ExtResource("3_mirai")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="MainPanel" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 56.0
+offset_top = -280.0
+offset_right = 760.0
+offset_bottom = 280.0
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_menu_panel")
+
+[node name="Margin" type="MarginContainer" parent="MainPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 26
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 26
+theme_override_constants/margin_bottom = 24
+
+[node name="VBox" type="VBoxContainer" parent="MainPanel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="TitleLabel" type="Label" parent="MainPanel/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.55, 0.92, 1, 1)
+theme_override_font_sizes/font_size = 40
+text = "MiraiRhythm"
+
+[node name="SubtitleLabel" type="Label" parent="MainPanel/Margin/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Rebata a bola com a Mirai no ritmo da música!"
+
+[node name="SongList" type="ItemList" parent="MainPanel/Margin/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/font_size = 17
+
+[node name="SongInfoLabel" type="Label" parent="MainPanel/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.85, 0.92, 1, 1)
+theme_override_font_sizes/font_size = 15
+text = "Selecionada:"
+
+[node name="ActionRow" type="HBoxContainer" parent="MainPanel/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="PlayButton" type="Button" parent="MainPanel/Margin/VBox/ActionRow"]
+custom_minimum_size = Vector2(150, 44)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 18
+text = "Jogar!"
+
+[node name="ImportButton" type="Button" parent="MainPanel/Margin/VBox/ActionRow"]
+custom_minimum_size = Vector2(130, 44)
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "Importar JSON"
+
+[node name="AutoSyncButton" type="Button" parent="MainPanel/Margin/VBox/ActionRow"]
+custom_minimum_size = Vector2(165, 44)
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "Auto-Sync YT/MP3"
+
+[node name="DeleteButton" type="Button" parent="MainPanel/Margin/VBox/ActionRow"]
+custom_minimum_size = Vector2(95, 44)
+layout_mode = 2
+disabled = true
+text = "Remover"
+
+[node name="HelpButton" type="Button" parent="MainPanel/Margin/VBox/ActionRow"]
+custom_minimum_size = Vector2(105, 44)
+layout_mode = 2
+text = "Formato"
+
+[node name="StatusLabel" type="Label" parent="MainPanel/Margin/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "Pronto."
+autowrap_mode = 2
+
+[node name="JsonFileDialog" type="FileDialog" parent="."]
+title = "Importar Arquivo JSON de Ritmo"
+ok_button_text = "Importar"
+file_mode = 0
+access = 2
+filters = PackedStringArray("*.json ; Arquivos JSON de Ritmo")
+
+[node name="AudioFileDialog" type="FileDialog" parent="."]
+title = "Selecionar Áudio da Música"
+ok_button_text = "Selecionar"
+file_mode = 0
+access = 2
+filters = PackedStringArray("*.ogg, *.mp3, *.wav ; Arquivos de Áudio")
+
+[node name="SyncAudioFileDialog" type="FileDialog" parent="."]
+title = "Selecionar MP3 / Áudio para Auto-Sync"
+ok_button_text = "Selecionar"
+file_mode = 0
+access = 2
+filters = PackedStringArray("*.mp3, *.wav, *.ogg, *.m4a, *.flac ; Arquivos de Áudio")
+
+[node name="AutoSyncDialog" type="ConfirmationDialog" parent="."]
+title = "Auto-Sync: YouTube ou MP3"
+size = Vector2i(560, 270)
+ok_button_text = "Gerar Ritmo!"
+cancel_button_text = "Cancelar"
+
+[node name="VBox" type="VBoxContainer" parent="AutoSyncDialog"]
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 552.0
+offset_bottom = 221.0
+theme_override_constants/separation = 10
+
+[node name="SourceLabel" type="Label" parent="AutoSyncDialog/VBox"]
+layout_mode = 2
+text = "Cole um link do YouTube ou escolha um arquivo MP3/áudio:"
+
+[node name="SourceRow" type="HBoxContainer" parent="AutoSyncDialog/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="SourceInput" type="LineEdit" parent="AutoSyncDialog/VBox/SourceRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+placeholder_text = "https://youtube.com/watch?v=... ou C:\\caminho\\musica.mp3"
+
+[node name="BrowseButton" type="Button" parent="AutoSyncDialog/VBox/SourceRow"]
+layout_mode = 2
+text = "Procurar MP3..."
+
+[node name="TitleInput" type="LineEdit" parent="AutoSyncDialog/VBox"]
+layout_mode = 2
+placeholder_text = "Título personalizado (opcional)"
+
+[node name="DensityRow" type="HBoxContainer" parent="AutoSyncDialog/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="DensityLabel" type="Label" parent="AutoSyncDialog/VBox/DensityRow"]
+layout_mode = 2
+text = "Densidade das rebatidas:"
+
+[node name="DensityOption" type="OptionButton" parent="AutoSyncDialog/VBox/DensityRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+selected = 1
+item_count = 3
+popup/item_0/text = "Fácil (batidas principais)"
+popup/item_1/text = "Normal (equilibrado)"
+popup/item_1/id = 1
+popup/item_2/text = "Difícil (rápido + notas rápidas)"
+popup/item_2/id = 2
+
+[node name="FormatHelpDialog" type="AcceptDialog" parent="."]
+title = "Formato do JSON de Música"
+size = Vector2i(560, 380)
+dialog_text = "Exemplo de JSON para importar músicas no MiraiRhythm:
+
+{
+  \"title\": \"Minha Música\",
+  \"artist\": \"Artista\",
+  \"bpm\": 120,
+  \"offset\": 0.0,
+  \"audio_path\": \"minha_musica.ogg\",
+  \"notes\": [
+    { \"time\": 1.0, \"type\": \"normal\" },
+    { \"time\": 1.5, \"type\": \"normal\" },
+    { \"time\": 2.0, \"type\": \"fast\" }
+  ]
+}
+
+Dica: Você também pode usar \"notes\": [1.0, 1.5, 2.0] ou \"beats\": [1, 2, 3, 4].
+Formatos de áudio suportados: .ogg, .mp3 e .wav."
+
+[connection signal="item_selected" from="MainPanel/Margin/VBox/SongList" to="." method="_on_song_list_item_selected"]
+[connection signal="pressed" from="MainPanel/Margin/VBox/ActionRow/PlayButton" to="." method="_on_play_button_pressed"]
+[connection signal="pressed" from="MainPanel/Margin/VBox/ActionRow/ImportButton" to="." method="_on_import_button_pressed"]
+[connection signal="pressed" from="MainPanel/Margin/VBox/ActionRow/AutoSyncButton" to="." method="_on_auto_sync_button_pressed"]
+[connection signal="pressed" from="MainPanel/Margin/VBox/ActionRow/DeleteButton" to="." method="_on_delete_button_pressed"]
+[connection signal="pressed" from="MainPanel/Margin/VBox/ActionRow/HelpButton" to="." method="_on_help_button_pressed"]
+[connection signal="file_selected" from="JsonFileDialog" to="." method="_on_json_file_dialog_file_selected"]
+[connection signal="file_selected" from="AudioFileDialog" to="." method="_on_audio_file_dialog_file_selected"]
+[connection signal="file_selected" from="SyncAudioFileDialog" to="." method="_on_sync_audio_file_dialog_file_selected"]
+[connection signal="confirmed" from="AutoSyncDialog" to="." method="_on_auto_sync_dialog_confirmed"]
+[connection signal="pressed" from="AutoSyncDialog/VBox/SourceRow/BrowseButton" to="." method="_on_browse_mp3_pressed"]
