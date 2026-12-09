@@ -4,9 +4,9 @@ on:
   workflow_dispatch:
     inputs:
       godot_version:
-        description: "Versão do Godot (ex.: 4.7-stable)"
+        description: "Versão do Godot (ex.: 4.7.2-stable)"
         required: false
-        default: "4.7-stable"
+        default: "4.7.2-stable"
   push:
     branches: [main]
     paths:
@@ -24,7 +24,7 @@ permissions:
   contents: write
 
 env:
-  GODOT_VERSION: "4.7-stable"
+  GODOT_VERSION: "4.7.2-stable"
   PROJECT_NAME: "MiraiRhythm"
 
 jobs:
@@ -44,18 +44,18 @@ jobs:
       - name: Download Godot
         run: |
           V="${{ steps.version.outputs.version }}"
-          BASE="https://downloads.tuxfamily.org/godotengine/$V"
-          curl -L -o godot.zip "$BASE/Godot_v${V}_Linux.x86_64.zip"
+          BASE="https://github.com/godotengine/godot/releases/download/$V"
+          curl -L -o godot.zip "$BASE/Godot_v${V}_linux.x86_64.zip"
           unzip -q godot.zip
-          mv Godot_v*_*_Linux.x86_64/godot ./godot
+          mv Godot_v*_*_linux.x86_64/godot ./godot
           chmod +x ./godot
           rm -f godot.zip
 
       - name: Download Export Templates
         run: |
           V="${{ steps.version.outputs.version }}"
-          BASE="https://downloads.tuxfamily.org/godotengine/$V"
-          curl -L -o templates.tpz "$BASE/Godot_v${V}_Export_Templates.tpz"
+          BASE="https://github.com/godotengine/godot/releases/download/$V"
+          curl -L -o templates.tpz "$BASE/Godot_v${V}_export_templates.tpz"
           mkdir -p ~/.local/share/godot/export_templates/$V
           unzip -q -o templates.tpz -d ~/.local/share/godot/export_templates/$V
           rm -f templates.tpz
