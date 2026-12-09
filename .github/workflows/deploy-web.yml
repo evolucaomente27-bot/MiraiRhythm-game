@@ -101,12 +101,34 @@ jobs:
           launch/compatible_with_mobile_devices=true
           EOF
 
+      - name: Import assets
+        run: |
+          ./godot --headless --path "${{ github.workspace }}" --import 2>&1 | tee import.log || true
+        continue-on-error: true
+
       - name: Export HTML5 build
         run: |
           mkdir -p web_export
+          set +e
           ./godot --headless --path "${{ github.workspace }}" \
-            --export-debug "Web" "${{ github.workspace }}/web_export/index.html"
-          ls -la web_export
+            --export-debug "Web" "${{ github.workspace }}/web_export/index.html" 2>&1 | tee export.log
+          EXPORT_STATUS=${PIPESTATUS[0]}
+          set -e
+          echo "=== export.log (tail) ==="
+          tail -n 120 export.log || true
+          echo "=== exit status: $EXPORT_STATUS ==="
+          ls -la web_export || true
+          exit "$EXPORT_STATUS"
+
+      - name: Upload build logs on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: godot-build-logs
+          path: |
+            import.log
+            export.log
+          retention-days: 7
 
       - name: Prepare site
         run: touch web_export/.nojekyll
